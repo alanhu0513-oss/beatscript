@@ -1,0 +1,23 @@
+{
+  "name": "beatscript",
+  "version": "1.0.0",
+  "description": "A zero-dependency browser music programming language and studio.",
+  "type": "module",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.js",
+    "test:e2e": "node scripts/e2e.mjs",
+    "test:all": "npm test && npm run test:e2e",
+    "screenshots": "node scripts/capture-screenshots.mjs",
+    "benchmark": "node scripts/benchmark.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
+    "demo": "node scripts/record-demo.mjs",
+    "verify:voices": "node scripts/verify-voices.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

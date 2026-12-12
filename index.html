@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07090b">
+  <meta name="description" content="BeatScript is a zero-dependency browser music programming language and studio.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310151b'/%3E%3Cpath d='M16 42V22h6v20zm13 8V14h6v36zm13-13V27h6v10z' fill='%23b8ff3c'/%3E%3C/svg%3E">
+  <title>BeatScript Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="studio-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="brand-copy">
+          <span class="eyebrow">Browser audio workstation</span>
+          <h1>Beat<span>Script</span></h1>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="engine-indicator">
+          <span class="signal-dot" aria-hidden="true"></span>
+          <span id="engineStatus">Engine idle</span>
+        </div>
+        <span class="topbar-rule" aria-hidden="true"></span>
+        <span class="build-tag">Vanilla / Web Audio</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="panel editor-panel" aria-labelledby="sequenceTitle">
+        <div class="panel-heading">
+          <div class="panel-title">
+            <span class="panel-index">01</span>
+            <div>
+              <h2 id="sequenceTitle">Sequence</h2>
+              <p>BeatScript source</p>
+            </div>
+          </div>
+          <div class="panel-tools">
+            <span class="tool-chip"><kbd>Tab</kbd> indent</span>
+            <span class="tool-chip"><kbd>⌘</kbd><kbd>↵</kbd> play</span>
+          </div>
+        </div>
+
+        <div class="preset-bar">
+          <label for="presetSelect">Demo song</label>
+          <div class="select-wrap">
+            <select id="presetSelect" aria-label="Choose a demo song"></select>
+            <span class="select-arrow" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+
+        <div class="patch-bank" aria-label="Instrument patch bank">
+          <div class="patch-bank-head">
+            <span>Patch bank</span>
+            <div class="patch-bank-tools">
+              <button class="midi-action" id="midiBtn" type="button">MIDI in: off</button>
+              <button class="midi-action" id="midiCaptureBtn" type="button" disabled>Capture</button>
+              <span id="patchCount">22 instruments</span>
+            </div>
+          </div>
+          <div class="patch-list" id="patchList"></div>
+        </div>
+
+        <div class="editor-frame">
+          <div class="editor-topline">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="file-name">heavy-brass-drop.bs</span>
+            <span class="language-tag">BEATSCRIPT</span>
+            <span class="line-count" id="lineCount">0 lines</span>
+            <div class="file-actions">
+              <button class="file-action" id="openFileBtn" type="button">Open</button>
+              <button class="file-action" id="saveFileBtn" type="button">Save</button>
+              <button class="file-action" id="shareBtn" type="button">Share</button>
+            </div>
+          </div>
+          <div class="editor-body">
+            <div class="line-numbers" id="lineNumbers" aria-hidden="true"></div>
+            <textarea
+              id="codeEditor"
+              class="code-editor"
+              aria-label="BeatScript code editor"
+              spellcheck="false"
+              autocapitalize="off"
+              autocomplete="off"
+              autocorrect="off"
+              wrap="off"
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="error-banner" id="errorBanner" role="alert" aria-live="assertive" hidden>
+          <div class="error-copy">
+            <span class="error-kicker">Compile error</span>
+            <p id="errorMessage"></p>
+          </div>
+          <button class="error-dismiss" id="dismissError" type="button">Dismiss</button>
+        </div>
+
+        <div class="syntax-key" aria-label="Syntax quick reference">
+          <span><b>x</b> hit</span>
+          <span><b>X</b> accent</span>
+          <span><b>o</b> ghost</span>
+          <span><b>~</b> hold</span>
+          <span><b>[C3 Eb3 G3]</b> chord</span>
+          <span><b>repeat</b> loop</span>
+          <span><b>swing</b> groove</span>
+          <span><b>fx</b> space</span>
+          <span><b>mix</b> level / pan</span>
+          <span><b>send</b> per-track space</span>
+        </div>
+
+        <div class="console-bar" id="consoleBar" role="status" aria-live="polite">
+          <div class="console-main">
+            <span class="console-prompt" aria-hidden="true">›</span>
+            <span id="statusText">Booting BeatScript</span>
+          </div>
+          <span class="console-meta" id="statusMeta">-- BPM · -- BARS</span>
+        </div>
+      </section>
+
+      <section class="panel output-panel" aria-labelledby="outputTitle">
+        <div class="panel-heading">
+          <div class="panel-title">
+            <span class="panel-index">02</span>
+            <div>
+              <h2 id="outputTitle">Live output</h2>
+              <p>Analyser and transport</p>
+            </div>
+          </div>
+          <div class="master-badge">MASTER OUT</div>
+        </div>
+
+        <div class="visualizer-frame">
+          <canvas id="visualizer" aria-label="Live audio spectrum and waveform">
+            Your browser does not support the HTML5 canvas element.
+          </canvas>
+          <div class="visualizer-hud" aria-hidden="true">
+            <span class="hud-live"><i></i>Live</span>
+            <span>Spectrum</span>
+            <span>Waveform</span>
+          </div>
+          <span class="visualizer-corner" aria-hidden="true">FFT 2048 / 44.1 kHz</span>
+        </div>
+
+        <div class="position-grid">
+          <div class="readout section-readout">
+            <span class="readout-label">Section</span>
+            <strong id="sectionReadout">Standby</strong>
+          </div>
+          <div class="readout">
+            <span class="readout-label">Bar</span>
+            <strong id="barReadout">-- / --</strong>
+          </div>
+          <div class="readout">
+            <span class="readout-label">Beat</span>
+            <strong id="beatReadout">--</strong>
+          </div>
+          <div class="readout">
+            <span class="readout-label">Step</span>
+            <strong id="stepReadout">--</strong>
+          </div>
+        </div>
+
+        <div class="progress-shell">
+          <div class="progress-rail">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-scale" aria-hidden="true">
+            <span>1</span><span>16</span>
+          </div>
+        </div>
+
+        <div class="transport-controls">
+          <button class="transport-btn play-btn" id="playBtn" type="button">
+            <span class="transport-icon" aria-hidden="true">▶</span>
+            <span>Play</span>
+          </button>
+          <button class="transport-btn stop-btn" id="stopBtn" type="button" disabled>
+            <span class="transport-icon" aria-hidden="true">■</span>
+            <span>Stop</span>
+          </button>
+          <button class="transport-btn export-btn" id="exportBtn" type="button">
+            <span class="transport-icon" aria-hidden="true">⬇</span>
+            <span>Export .WAV</span>
+          </button>
+          <button class="transport-btn export-btn midi-export-btn" id="exportMidiBtn" type="button">
+            <span class="transport-icon" aria-hidden="true">♪</span>
+            <span>Export .MID</span>
+          </button>
+        </div>
+
+        <div class="output-footer">
+          <span>Reverb · Delay · Compressor · Analyser</span>
+          <span id="tempoBadge">125 BPM</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="status-footer">
+      <span>22-PATCH SEQUENCER</span>
+      <span class="footer-line" aria-hidden="true"></span>
+      <span>ZERO DEPENDENCIES</span>
+      <span class="footer-line" aria-hidden="true"></span>
+      <span>OFFLINE WAV RENDER</span>
+    </footer>
+  </div>
+
+  <input id="fileInput" type="file" accept=".bs,.txt,text/plain" hidden>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
