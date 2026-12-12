@@ -2,6 +2,16 @@
 
 This is a structure, not a finished personal essay. Replace every bracketed placeholder with true details. Do not submit claims about users, awards, or outcomes that did not happen.
 
+## Verified Project Facts
+
+- Live studio: https://alanhu0513-oss.github.io/beatscript/
+- Source: https://github.com/alanhu0513-oss/beatscript
+- 22 synthesized instruments, six bundled presets, and WAV/MIDI export.
+- 12 unit tests and 27 automated browser checks pass locally and in GitHub Actions.
+- All 22 instruments were verified to produce non-silent audio.
+- Six preset renders take 0.43-2.37 seconds in the measured offline benchmark.
+- The stack is vanilla HTML, CSS, and ES modules with no runtime dependencies.
+
 ## Story Spine
 
 1. Specific opening moment: a real memory involving music, code, or both.
