@@ -2,6 +2,11 @@
 
 BeatScript is a zero-dependency music programming language and studio that runs entirely in the browser. Write compact 16-step patterns, hear them through a 22-voice Web Audio synth, and export the result as WAV or MIDI.
 
+[![CI](https://github.com/alanhu0513-oss/beatscript/actions/workflows/ci.yml/badge.svg)](https://github.com/alanhu0513-oss/beatscript/actions/workflows/ci.yml)
+
+**Live studio:** https://alanhu0513-oss.github.io/beatscript/  
+**Source:** https://github.com/alanhu0513-oss/beatscript
+
 ![BeatScript studio](docs/screenshots/studio-desktop.png)
 
 ## What It Does
@@ -22,7 +27,7 @@ npm run serve
 
 Open `http://127.0.0.1:4173/`. A modern browser with Web Audio is required. Web MIDI input works in browsers that expose the Web MIDI API, such as Chrome and Edge.
 
-The public GitHub Pages URL will be added after the repository is published.
+The hosted version is at https://alanhu0513-oss.github.io/beatscript/.
 
 ## A Complete Song
 
