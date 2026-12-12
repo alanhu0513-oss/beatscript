@@ -25,9 +25,9 @@ This is a structure, not a finished personal essay. Replace every bracketed plac
 
 ## 150-Word Draft
 
-This draft uses the supplied music background and only verified project claims. It does not claim user-testing results.
+This draft uses the supplied music background, verified project claims, and one informal tester's feedback. It does not claim a formal user study.
 
-> I began piano as a child and earned ABRSM Grade 5 before switching to French horn, where I earned Grades 6 and 8. Those years taught me that a performance is built from structure: tempo, repetition, dynamics, and timing. BeatScript makes that structure visible and audible at once. It is a browser music language and studio: compact sixteen-step patterns compile into one deterministic program that drives live playback, WAV rendering, and MIDI export. That shared representation keeps the compiler, scheduler, and exporter from disagreeing about swing or automation. I verified the system with 12 unit tests, 27 browser checks, and a 22-voice audio check. The project is small enough to understand and rigorous enough to trust. Next, I want to study how interfaces can teach musical structure without requiring formal notation.
+> I began piano as a child and earned ABRSM Grade 5 before switching to French horn, where I earned Grades 6 and 8. Those years taught me that a performance is built from structure: tempo, repetition, dynamics, and timing. BeatScript makes that structure visible and audible at once. It is a browser music language and studio: compact sixteen-step patterns compile into one deterministic program that drives live playback, WAV rendering, and MIDI export. That shared representation keeps the compiler, scheduler, and exporter from disagreeing about swing or automation. I verified the system with 12 unit tests, 27 browser checks, and a 22-voice audio check. One early tester described it as useful and insightful because it let them imagine genres outside modern conventions. The project is rigorous enough to trust and open enough to invite experimentation. Next, I want to study how interfaces can teach musical structure without requiring formal notation.
 
 ## Long Draft Prompts
 
@@ -85,18 +85,21 @@ Use exact, verifiable numbers and link to the artifacts.
 - Voice verification: 22 of 22 instruments produce non-silent PCM.
 - Presets rendered: 6.
 - Performance snapshot: parser and MIDI conversion take 0.05-0.23 ms; six preset WAV renders take 0.43-2.37 seconds.
-- User testing: not yet collected. Do not invent participant responses or quotes.
+- Informal feedback: one tester described the studio as useful and insightful, especially for imagining genres outside modern conventions.
+- Formal user testing: not yet collected. Do not invent additional participant responses or quotes.
 
 ### User Feedback
 
-Complete this only with real evidence. Synthetic or invented responses must not be presented as user testing.
+This entry records one informal, anonymous response. It is not a controlled usability session.
 
-- Number of participants:
-- What they could do without help:
-- Where they got stuck:
-- What you changed:
-- What improved on retest:
-- What remains unsolved:
+- Number of participants: 1 informal tester.
+- Context: unstructured feedback after trying the hosted studio.
+- What resonated: the ability to imagine genres that do not conform to modern-day categories; the tester called this a refreshing perspective.
+- What they could do without help: not observed.
+- Where they got stuck: not observed.
+- What you changed: no change attributed yet; validate with a task-based session first.
+- What improved on retest: not measured.
+- What remains unsolved: whether the same reaction occurs for users with different musical backgrounds.
 
 ### Learning
 
