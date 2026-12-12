@@ -11,10 +11,11 @@ This is a structure, not a finished personal essay. Replace every bracketed plac
 - All 22 instruments were verified to produce non-silent audio.
 - Six preset renders take 0.43-2.37 seconds in the measured offline benchmark.
 - The stack is vanilla HTML, CSS, and ES modules with no runtime dependencies.
+- User-provided music background: ABRSM Grade 5 piano, then French horn through Grades 6 and 8.
 
 ## Story Spine
 
-1. Specific opening moment: a real memory involving music, code, or both.
+1. Music background: piano, French horn, notation, practice, and performance.
 2. Tension: the tools you tried demanded either musical knowledge or programming knowledge, but not both in a way that felt immediate.
 3. Insight: a tiny language could make musical structure visible without hiding the sound.
 4. Build: the first version, the first failure, and the decision that changed the architecture.
@@ -22,15 +23,11 @@ This is a structure, not a finished personal essay. Replace every bracketed plac
 6. Learning: what you now understand about interfaces, correctness, or creative tools.
 7. Next: the specific question you want to explore next.
 
-## 150-Word Draft Template
+## 150-Word Draft
 
-> [Specific opening scene: where you were, what you heard, what you tried to make.]
->
-> I built BeatScript because [the concrete problem you experienced]. It is a browser music language and studio: you write sixteen-step patterns, and the same program drives live playback, WAV rendering, and MIDI export. The hardest part was not making sound. It was making the compiler, scheduler, and offline exporter agree on timing, swing, and per-bar automation. I solved that by compiling source into one deterministic program that every playback path consumes.
->
-> I tested the work with [number] real participants and [automated evidence]. [One specific finding] changed the interface. The project now includes [22 instruments / exports / MIDI capture / responsive layout]. More than the feature list, I learned how to make a creative tool feel immediate while still being rigorous underneath.
->
-> Next, I want to explore [specific next question].
+This draft uses the supplied music background and only verified project claims. It does not claim user-testing results.
+
+> I began piano as a child and earned ABRSM Grade 5 before switching to French horn, where I earned Grades 6 and 8. Those years taught me that a performance is built from structure: tempo, repetition, dynamics, and timing. BeatScript makes that structure visible and audible at once. It is a browser music language and studio: compact sixteen-step patterns compile into one deterministic program that drives live playback, WAV rendering, and MIDI export. That shared representation keeps the compiler, scheduler, and exporter from disagreeing about swing or automation. I verified the system with 12 unit tests, 27 browser checks, and a 22-voice audio check. The project is small enough to understand and rigorous enough to trust. Next, I want to study how interfaces can teach musical structure without requiring formal notation.
 
 ## Long Draft Prompts
 
@@ -87,12 +84,12 @@ Use exact, verifiable numbers and link to the artifacts.
 - Browser checks: 27 passing.
 - Voice verification: 22 of 22 instruments produce non-silent PCM.
 - Presets rendered: 6.
-- Performance snapshot: [insert current table highlights].
-- User testing: [only after sessions happen].
+- Performance snapshot: parser and MIDI conversion take 0.05-0.23 ms; six preset WAV renders take 0.43-2.37 seconds.
+- User testing: not yet collected. Do not invent participant responses or quotes.
 
 ### User Feedback
 
-Complete this only with real evidence.
+Complete this only with real evidence. Synthetic or invented responses must not be presented as user testing.
 
 - Number of participants:
 - What they could do without help:
