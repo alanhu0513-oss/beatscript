@@ -11,7 +11,7 @@ This is a structure, not a finished personal essay. Replace every bracketed plac
 - All 22 instruments were verified to produce non-silent audio.
 - Six preset renders take 0.43-2.37 seconds in the measured offline benchmark.
 - The stack is vanilla HTML, CSS, and ES modules with no runtime dependencies.
-- User-provided music background: ABRSM Grade 5 piano, then French horn through Grades 6 and 8.
+- User-provided music background: ABRSM Grade 5 piano, Grade 5 music theory, then French horn through Grades 6 and 8.
 
 ## Story Spine
 
@@ -27,7 +27,7 @@ This is a structure, not a finished personal essay. Replace every bracketed plac
 
 This draft uses the supplied music background, verified project claims, and one informal tester's feedback. It does not claim a formal user study.
 
-> I began piano as a child and earned ABRSM Grade 5 before switching to French horn, where I earned Grades 6 and 8. Those years taught me that a performance is built from structure: tempo, repetition, dynamics, and timing. BeatScript makes that structure visible and audible at once. It is a browser music language and studio: compact sixteen-step patterns compile into one deterministic program that drives live playback, WAV rendering, and MIDI export. That shared representation keeps the compiler, scheduler, and exporter from disagreeing about swing or automation. I verified the system with 12 unit tests, 27 browser checks, and a 22-voice audio check. One early tester described it as useful and insightful because it let them imagine genres outside modern conventions. The project is rigorous enough to trust and open enough to invite experimentation. Next, I want to study how interfaces can teach musical structure without requiring formal notation.
+> I began piano as a child and earned ABRSM Grade 5 in piano and Grade 5 music theory before switching to French horn, where I earned Grades 6 and 8. Those years taught me that a performance is built from structure: tempo, repetition, dynamics, and timing. BeatScript makes that structure visible and audible at once. It is a browser music language and studio: compact sixteen-step patterns compile into one deterministic program that drives live playback, WAV rendering, and MIDI export. That shared representation keeps the compiler, scheduler, and exporter from disagreeing about swing or automation. I verified the system with 12 unit tests, 27 browser checks, and a 22-voice audio check. One early tester described it as useful and insightful because it let them imagine genres outside modern conventions. The project is rigorous enough to trust and open enough to invite experimentation. Next, I want to study how interfaces can teach musical structure without requiring formal notation.
 
 ## Long Draft Prompts
 
